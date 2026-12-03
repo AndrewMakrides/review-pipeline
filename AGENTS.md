@@ -6,7 +6,7 @@ If you are the assistant, use the researcher's existing review folder when they 
 
 ## 1. Agree on the workbook
 
-Find out the review question, the PDF folder, and the headings the researcher wants in Excel. For each ambiguous column, ask what a reviewer would record. For example, does “sample size” mean people enrolled or people who completed the study? If the researcher has a Golden Set, use its schema and checked rows to draft the field definitions and resolve edge cases with them. Write the general decision into the prompt and use fictional examples. Keep the checked rows for comparison. If the researcher is starting from scratch, draft the columns in the intended order and use the pilot to start the set.
+Find out the review question, the PDF folder, and the headings the researcher wants in Excel. For each ambiguous column, ask what a reviewer would record. For example, does “sample size” mean people enrolled or people who completed the study? If the researcher has a Golden Data Set, use its schema and checked rows to draft the field definitions and resolve edge cases with them. Write the general decision into the prompt and use fictional examples. Keep the checked rows for comparison. If the researcher is starting from scratch, draft the columns in the intended order and use the pilot to start the set.
 
 ## 2. Install and copy the starter
 
@@ -87,7 +87,7 @@ Open `results.xlsx` in the printed batch folder. Check each **Results** column a
 
 For a surprising answer, look at the affected section's saved `request.json` to see the evidence the extractor actually received. If the passage was sent, revisit the field's `rule`. If the passage was parsed but left out, revisit `about`, the threshold or a pin. For missing pages, inspect the source PDF first.
 
-Save the schema version and reviewer-checked pilot rows as the Golden Set. For each cell, record the supporting source and expected format. Also note how reviewers resolved disputed cells and which rows began as pipeline output. Turn that decision into a rule that also works on another paper, then compare the answers from the revised prompts with those same rows. [Using the Golden Set to design prompts](docs/GOLDEN_SET.md)
+Save the schema version and reviewer-checked pilot rows as the start of the Golden Data Set, and build it up to about 30 varied papers. For each cell, record the supporting source and expected format. Also note how reviewers resolved disputed cells and which rows began as pipeline output. Turn that decision into a rule that also works on another paper, then compare the answers from the revised prompts with those same rows. [Using the Golden Data Set to design prompts](docs/GOLDEN_SET.md)
 
 Once the columns look right, run the full folder and review its own estimate. Including the pilot PDF extracts it again and can incur a second extraction charge.
 

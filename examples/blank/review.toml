@@ -12,7 +12,7 @@ topic = "Describe your review here, for example: tutoring programmes for primary
 # sections/<name>.toml. A file in sections/ that is not listed here is an error.
 sections = ["study_details", "outcomes"]
 
-# How many papers are processed at the same time.
+# How many sections are sent to the models at the same time. Papers are taken in order.
 workers = 4
 
 [provider]

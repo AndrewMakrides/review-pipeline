@@ -2,6 +2,8 @@
 
 Bring a folder of research PDFs and define the fields you want in Excel. The pipeline parses each paper locally, sends evidence to the extraction model you choose, and saves the answers and their source references. Your review lives in text files.
 
+It was built for systematic reviews, where the same questions are asked of every paper. The workbook is a first pass, not a finished extraction: check each answer against its cited passage before you rely on it.
+
 ## Start a review
 
 If you are setting this up with a coding assistant, follow the [guided setup](AGENTS.md) from choosing your columns through checking your first workbook.
@@ -28,7 +30,7 @@ From an installed wheel, the same starter is under `$VIRTUAL_ENV/share/review-pi
 
 For an **Enrollment** column, `about` could say “Passages giving pupil counts at enrollment, completion or analysis.” The extraction `rule` could say “Record the number enrolled before withdrawals.” They can point to the same sentence in the paper and serve different purposes. A new field in the section file supplies a new answer in the response schema and a new workbook column.
 
-Use a few reviewer-checked rows (your **Golden Set**) to decide what each field means, what evidence supports an answer, and how the extractor should handle exceptions. Keep those rows to test later prompt changes. [Design prompts with a Golden Set](docs/GOLDEN_SET.md)
+Build a **Golden Data Set**: papers whose rows a reviewer extracted by hand or checked against the paper. Start with a few that test a distinction and build up to about 30, varied enough to cover the cases your review will meet. Use it to decide what each field means, what evidence supports an answer, and how the extractor should handle exceptions. Keep those rows to test later prompt changes. [Design prompts with a Golden Data Set](docs/GOLDEN_SET.md)
 
 Preview the starter’s study details section. For your own section, use its filename without `.toml`. This command works before you supply an API key.
 
@@ -50,7 +52,7 @@ You can use a provider directly, a gateway, or your own compatible endpoint. In 
 
 The endpoint must accept the Responses API with strict JSON schemas and image inputs when figures are attached. Use your host's full HTTPS Responses URL, its exact model ID, and the name of the environment variable holding **that host's key**. Set the key value in your shell or local `.env`. On switching hosts, update or remove any configured prices and choose a reasoning effort the new model supports. Every extraction request sets `store: false`; the provider's own policy governs retention. [OpenAI model capabilities](https://developers.openai.com/api/docs/models/gpt-5.4-mini) · [OpenRouter Responses API](https://openrouter.ai/docs/api/reference/responses/overview)
 
-Nebius Token Factory hosted DeepSeek V4.1 Flash for 425 of the meditation review’s 460 papers, until the original model was retired. Its successor, Flash-1017, matched 78 of 90 structured reference answers on the six-paper comparison where the original matched all 90. The team switched to Qwen. The Nebius row shows how to connect to Token Factory. Pilot a new model against your own checked papers. [Nebius model card](https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [Study results and model comparison](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/1c2c2e05f4222aa717d7bf5d9842b53c834aeb2e/docs/RESULTS.md#why-extraction-moved-from-deepseek-to-qwen)
+Nebius Token Factory hosted DeepSeek V4.1 Flash for 425 of the meditation review’s 460 papers, until the original model was retired. Its successor, Flash-1017, matched 78 of 90 structured reference answers on the six-paper comparison where the original matched all 90. The team switched to Qwen. The Nebius row shows how to connect to Token Factory. Pilot a new model against your own checked papers. [Nebius model card](https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [Study results and model comparison](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03/docs/RESULTS.md#why-extraction-moved-from-deepseek-to-qwen)
 
 OpenRouter can route GPT-5.4 mini to OpenAI or Azure. Check the upstream providers and data settings in your OpenRouter account before sending papers. [OpenRouter providers for this model](https://openrouter.ai/openai/gpt-5.4-mini/providers)
 
@@ -64,12 +66,12 @@ A run or resume locks its batch folder so two processes cannot send work for the
 
 ### Jev scoring limits for large papers
 
-**Pilot one of your densest papers first.** Jev scores all parsed passages together in one request per paper and review section. A short PDF with large tables can produce more text than a long article. Five PDFs exceeded the scoring limit in the original meditation review. PDF size on disk and page count are poor predictors. [Original review limitations](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/1c2c2e05f4222aa717d7bf5d9842b53c834aeb2e/docs/LIMITATIONS.md#papers-that-never-reached-extraction)
+**Pilot one of your densest papers first.** Jev scores all parsed passages together in one request per paper and review section. A short PDF with large tables can produce more text than a long article. Five PDFs exceeded the scoring limit in the original meditation review. PDF size on disk and page count are poor predictors. [Original review limitations](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03/docs/LIMITATIONS.md#papers-that-never-reached-extraction)
 
 The pipeline checks the request locally and automatically tries long-context mode when needed. In that mode, the full request and the shared text plus the largest question must each fit within **262,000 bytes**, including framing. [Size calculation](src/review_pipeline/route.py)
 
 - **Message contains `too long for one Jev request`.** Before approval, the plan names the affected paper and section and excludes both its scoring and extraction calls. Other work can proceed. Resume skips these failed sections. Changing a threshold cannot shrink the scoring request because thresholds apply afterward. Copy your review folder, set `mode = "whole"` under `[routing]` in the copy's `review.toml`, and start a new batch with only the affected PDFs. Check that your extractor can accept the full parsed paper and attached figures, then review the estimate. If it also exceeds the extractor's limits, choose a compatible endpoint with more capacity or review the paper manually.
-- **The status says `no passages were selected`, or a passage you expected is missing.** Check that the parser recovered the passage. If Jev scored the paper but the passage was left out, stay in Jev mode and lower the section threshold or pin the relevant first page or figures. Start a new batch. With the same parsed paper, evidence descriptions and cache, changing selection settings reuses Jev's scores.
+- **The status says `no passages were selected`, or a passage you expected is missing.** Check that the parser recovered the passage. If Jev scored the paper but the passage was left out, stay in Jev mode and lower the section threshold, pin the relevant first page or figures, or revise the field's `about` so that it describes that kind of passage. Start a new batch. With the same parsed paper, evidence descriptions and cache, changing a threshold or pin reuses Jev's scores; editing `about` makes Jev score that section again.
 
 Each new batch writes its own `results.xlsx`. When combining results, carry over the recovered cells for the affected papers. A whole-paper rerun extracts every section in the copied review, including any already completed, so check for repeat charges.
 
@@ -85,7 +87,7 @@ The first local parse downloads public parser weights if needed. Before you appr
 
 ## Read and recover a batch
 
-The **Results** sheet groups your columns by section. **Evidence** gives each answer’s cited passages, note and flags. **Run status** explains failed or skipped work. A reported zero or “No” is a value. `N/R` means the information was unreported in the supplied evidence, and `N/A` means the field was inapplicable. For a failed call, use the status sheet to investigate the blank. Read the source for any flagged citation. A reported answer that was only whitespace is left blank and flagged as unreadable; the other fields of that answer are kept.
+The **Results** sheet groups your columns by section. **Evidence** gives each answer’s cited passages, note and flags. **Run status** explains failed or skipped work. A PDF with the same file content as another in the folder is skipped and listed there; the same paper saved as a different file is not detected. A reported zero or “No” is a value. `N/R` means the information was unreported in the supplied evidence, and `N/A` means the field was inapplicable. For a failed call, use the status sheet to investigate the blank. Read the source for any flagged citation. A reported answer that was only whitespace is left blank and flagged as unreadable; the other fields of that answer are kept.
 
 Every text cell is stored as plain text, so an answer starting with `=` or reading `#N/A` stays text. A shaded cell with a comment was changed to fit the workbook: characters a workbook cannot store become U+FFFD (`�`), text past Excel's 32,767-character cell limit is cut with a marker, and a whole number with more than 15 digits is shown as text. The batch folder keeps every answer exactly as the model sent it.
 
@@ -101,4 +103,6 @@ Report and export read the saved batch offline. Resume uses that batch's origina
 
 After a credential or quota error, fix the account issue and resume. An interrupted call may already have been charged. To send it again, add `--resend-uncertain` to the resume command and review the new estimate. If the endpoint or model is wrong, start a new run with the corrected settings. A request that exceeds the endpoint's size limit fails for that section and other papers continue. The status sheet also records refusals and exhausted output limits so you can decide whether to start a new run with different settings.
 
-The [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/89181a6a1da5e81b0988c58ef9189d5f15d9ac05) records the system used in the original study. This repository lets each researcher define their own review. [MIT license](LICENSE)
+The engine does not check arithmetic or agreement between fields, and it does not decide whether a paper meets your inclusion criteria. The original study did both with code written for its own fields.
+
+The [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/public-release-2026-12-03) records the system used in the original study. This repository lets each researcher define their own review. [MIT license](LICENSE)
