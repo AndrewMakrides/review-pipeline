@@ -87,6 +87,8 @@ Open `results.xlsx` in the printed batch folder. Check each **Results** column a
 
 For a surprising answer, look at the affected section's saved `request.json` to see the evidence the extractor actually received. If the passage was sent, revisit the field's `rule`. If the passage was parsed but left out, revisit `about`, the threshold or a pin. For missing pages, inspect the source PDF first.
 
+Save a version of your review schema alongside a few completed rows you’ve checked against the papers. Use these as your Golden dataset when testing changes to your extraction settings. For each value, record the source passage, table, or figure so a reviewer can trace what the paper reported to what appears in the cell. [Golden dataset guide](docs/GOLDEN_SET.md)
+
 Once the columns look right, run the full folder and review its own estimate. Including the pilot PDF extracts it again and can incur a second extraction charge.
 
 For an existing batch, `review report "BATCH"` shows status and `review export "BATCH"` rebuilds Excel offline. Use `review resume --review my_review "BATCH"` to continue with the saved settings. Start a new batch to apply edited rules. A call marked *uncertain* may already have been charged, so discuss that specific call before using `--resend-uncertain`. [Recovery details](README.md#read-and-recover-a-batch)
