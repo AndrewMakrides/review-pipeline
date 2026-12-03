@@ -80,7 +80,7 @@ def pipeline_flow():
         ("1  Parse", "PDF into\npassages", False),
         ("2  Select", "Jev scores\neach passage", True),
         ("3  Extract", "one request\nper section", True),
-        ("4  Check", "code checks,\nthen inclusion", False),
+        ("4  Check", "code checks,\nthen inclusion", True),
         ("5  Deliver", "Excel\nworkbook", False),
     ]
     requests = ["no request", "15 requests", "up to 15 requests", "code + 1 request", "no request"]
@@ -104,7 +104,7 @@ def golden_loop():
     """Figure 2: how the Golden Data Set turns reviewer decisions into rules."""
     steps = [
         ("Ground truth", "about 30 papers\nextracted or\nchecked by hand", False),
-        ("Rules", "define the fields,\nwrite or revise\ntheir rules", False),
+        ("Rules", "write or revise\neach field's\nanswer rule", False),
         ("Test run", "run those papers\nthrough the\npipeline", False),
         ("Compare", "answers against\nthe Golden\nData Set", False),
         ("Full run", "the remaining\npapers", False),
