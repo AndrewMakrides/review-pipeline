@@ -28,6 +28,8 @@ From an installed wheel, the same starter is under `$VIRTUAL_ENV/share/review-pi
 
 For an **Enrollment** column, `about` could say “Passages giving pupil counts at enrollment, completion or analysis.” The extraction `rule` could say “Record the number enrolled before withdrawals.” They can point to the same sentence in the paper and serve different purposes. A new field in the section file supplies a new answer in the response schema and a new workbook column.
 
+Use a few reviewer-checked rows (your **Golden Set**) to decide what each field means, what evidence supports an answer, and how the extractor should handle exceptions. Keep those rows to test later prompt changes. [Design prompts with a Golden Set](docs/GOLDEN_SET.md)
+
 Preview the starter’s study details section. For your own section, use its filename without `.toml`. This command works before you supply an API key.
 
 ```sh
@@ -95,7 +97,7 @@ review export BATCH
 review resume --review my_review BATCH
 ```
 
-Report and export read the saved batch offline. Resume uses that batch's original instructions. To apply edited rules, start a new run on the PDFs. A saved Jev classification can be reused when the evidence definition and source stay the same. [Building a reviewed answer set](docs/GOLDEN_SET.md)
+Report and export read the saved batch offline. Resume uses that batch's original instructions. To apply edited rules, start a new run on the PDFs. A saved Jev classification can be reused when the evidence definition and source stay the same.
 
 After a credential or quota error, fix the account issue and resume. An interrupted call may already have been charged. To send it again, add `--resend-uncertain` to the resume command and review the new estimate. If the endpoint or model is wrong, start a new run with the corrected settings. A request that exceeds the endpoint's size limit fails for that section and other papers continue. The status sheet also records refusals and exhausted output limits so you can decide whether to start a new run with different settings.
 
