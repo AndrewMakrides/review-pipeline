@@ -4,6 +4,8 @@ Bring a folder of research PDFs and define the fields you want in Excel. The pip
 
 It was built for systematic reviews, where the same questions are asked of every paper. The workbook is a first pass, not a finished extraction: check each answer against its cited passage before you rely on it.
 
+A short paper explains how the pipeline works, how its rules were built and what the original study pipeline did on a 460-paper review. [Read the paper](paper/pipeline_paper.ipynb)
+
 ## Start a review
 
 If you are setting this up with a coding assistant, follow the [guided setup](AGENTS.md) from choosing your columns through checking your first workbook.
