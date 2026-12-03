@@ -1,11 +1,16 @@
-"""Figures for the paper notebook.
+"""Draw the four figures used in the paper.
 
-Each function draws one figure with matplotlib. The notebook passes in the
-numbers, so every value shown in a chart is visible in the cell that draws it.
+    python -m pip install matplotlib
+    python paper/draw_figures.py
+
+Writes the images to paper/figures/. The numbers come from the study's
+published results and are listed at the bottom of this file.
 
 One look for all four: black text, grey for secondary text and outlines, and
 a single blue for the marks that carry the point.
 """
+from pathlib import Path
+
 from matplotlib import pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
@@ -18,7 +23,8 @@ TINT = "#eaf2fd"       # light blue fill for a highlighted box
 WIDTH = 7.6            # inches; every figure is the same width
 
 plt.rcParams.update({
-    "figure.dpi": 140,
+    "figure.dpi": 100,
+    "savefig.dpi": 200,
     "figure.facecolor": SURFACE,
     "axes.facecolor": SURFACE,
     "font.family": "sans-serif",
@@ -91,7 +97,7 @@ def pipeline_flow():
             facecolor=TINT if highlight else SURFACE,
             edgecolor=BLUE if highlight else LINE, linewidth=1.4 if highlight else 1.0))
         ax.text(x + 0.34, 0.25, label, ha="left", va="center", fontsize=9, color=MUTED)
-    plt.show()
+    return fig
 
 
 def golden_loop():
@@ -115,7 +121,7 @@ def golden_loop():
            curve=-0.35, color=BLUE)
     ax.text((lefts[1] + lefts[3] + box_w) / 2, 0.2, "on a mismatch, revise and run again",
             ha="center", va="center", fontsize=9.5)
-    plt.show()
+    return fig
 
 
 def _bare_axes(ax):
@@ -143,7 +149,7 @@ def packet_share(shares, overall):
     fig.text(0.02, 0.905, f"Median share of a paper's text, by section. All sections together: {overall}%",
              ha="left", va="center", fontsize=10, color=MUTED)
     fig.subplots_adjust(left=0.36, right=0.98, top=0.87, bottom=0.02)
-    plt.show()
+    return fig
 
 
 def section_calls(outcomes, total):
@@ -165,4 +171,47 @@ def section_calls(outcomes, total):
     fig.text(0.02, 0.83, f"Out of {total:,}: 15 sections in each of 464 paper runs",
              ha="left", va="center", fontsize=10, color=MUTED)
     fig.subplots_adjust(left=0.02, right=0.98, top=0.74, bottom=0.03)
-    plt.show()
+    return fig
+
+
+MEDIAN_SHARE = {  # percent of the paper's parsed text, median across papers
+    "Study characteristics": 69.8,
+    "Meditation group": 52.6,
+    "Neural measures": 49.4,
+    "Psychological measures": 45.6,
+    "Other study information": 43.4,
+    "Control group": 41.8,
+    "Biological measures": 41.5,
+    "Participant characteristics": 41.0,
+    "Meditation intervention": 37.9,
+    "Comparator condition": 32.4,
+    "Baseline and moderator measures": 31.8,
+    "Comparator group 1": 31.6,
+    "Comparator group 2": 30.5,
+    "Control condition": 24.9,
+    "Phenomenological assessment": 23.7,
+}
+OUTCOMES = {
+    "Recovered automatically during the run": 138,
+    "Left blank fields, filled later by Claude": 51,
+    "Belonged to runs that were later replaced": 42,
+}
+
+
+def main():
+    folder = Path(__file__).parent / "figures"
+    folder.mkdir(exist_ok=True)
+    drawings = {
+        "fig1_pipeline_steps.png": pipeline_flow(),
+        "fig2_golden_data_set_loop.png": golden_loop(),
+        "fig3_text_sent_by_section.png": packet_share(MEDIAN_SHARE, overall=40.9),
+        "fig4_section_extraction_outcomes.png": section_calls(OUTCOMES, total=6960),
+    }
+    for name, fig in drawings.items():
+        fig.savefig(folder / name, facecolor=SURFACE)
+        plt.close(fig)
+        print(f"wrote {name}")
+
+
+if __name__ == "__main__":
+    main()
