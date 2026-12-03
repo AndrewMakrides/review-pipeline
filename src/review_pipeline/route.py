@@ -34,8 +34,7 @@ example files carry the same descriptions::
     <field key>: <field about>
     <section about>
 
-A field whose ``about`` is empty is not described to Jev (the meditation example
-uses this for its workflow-only fields). A rule edit therefore leaves the request,
+Every field has an ``about``. A rule edit leaves the request,
 and so the cached scores, unchanged; an ``about`` edit changes this section's
 request only; a threshold edit only changes :func:`select_blocks`.
 
