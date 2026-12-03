@@ -2,6 +2,8 @@
 
 Bring a folder of research PDFs and define the fields you want in Excel. The pipeline parses each paper locally, sends evidence to the extraction model you choose, and saves the answers and their source references. Your review lives in text files.
 
+A short paper explains how the pipeline works, how its rules were built and what it did on a 460-paper review. [Read the paper](paper/pipeline_paper.ipynb)
+
 ## Start a review
 
 If you are setting this up with a coding assistant, follow the [guided setup](AGENTS.md) from choosing your columns through checking your first workbook.
