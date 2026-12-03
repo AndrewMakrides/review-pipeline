@@ -46,7 +46,7 @@ Use descriptive section filenames and field keys, starting with a lowercase lett
 
 ## 4. Choose where paper evidence goes
 
-In `review.toml`, confirm the `[provider]` endpoint, model and `key_env` variable name with the researcher. Use HTTPS for hosted providers and a model that accepts Responses requests with a strict JSON schema. Remove the starter's optional `reasoning_effort` if the model doesn't support it. Selected figures with available images are attached, so choose an image-capable model when those figures are part of the evidence. [Figure handling](README.md#figures-images-and-what-the-models-read)
+Ask which host should receive the extraction evidence. In `review.toml`, set the `[provider]` endpoint, model and `key_env` together. The [extraction host examples](README.md#choose-an-extraction-host) cover OpenAI, Nebius Token Factory and OpenRouter. For another host, use its HTTPS Responses endpoint and a model with strict JSON schema support. Remove `reasoning_effort` if the model doesn't support it. Selected figures with available images go to this host, so choose an image-capable model when needed. [Figure handling](README.md#figures-images-and-what-the-models-read)
 
 | `[routing]` choice | Who receives the evidence | Credentials |
 |---|---|---|

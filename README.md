@@ -36,7 +36,21 @@ review show-prompt --review my_review study_details
 
 ## Run your PDFs
 
-Set the full Responses endpoint, model, and name of its key environment variable in `review.toml`. Use a provider that accepts the Responses format with a strict JSON schema. Supply the key through that variable or a local `.env` file. The key value belongs outside the review configuration. Every extraction request is sent with `store: false`; the provider's own policy governs what it retains.
+### Choose an extraction host
+
+You can use a provider directly, a gateway, or your own compatible endpoint. In the existing `[provider]` section of your review's `review.toml`, set all three values from one row.
+
+| Extraction host | `endpoint` | `model` | `key_env` |
+|---|---|---|---|
+| OpenAI directly | `https://api.openai.com/v1/responses` | `gpt-5.4-mini` | `OPENAI_API_KEY` |
+| Nebius Token Factory | `https://api.tokenfactory.nebius.com/v1/responses` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | `NEBIUS_API_KEY` |
+| OpenRouter gateway | `https://openrouter.ai/api/v1/responses` | `openai/gpt-5.4-mini` | `OPENROUTER_API_KEY` |
+
+The endpoint must accept the Responses API with strict JSON schemas and image inputs when figures are attached. Use your host's full HTTPS Responses URL, its exact model ID, and the name of the environment variable holding **that host's key**. Set the key value in your shell or local `.env`. On switching hosts, update or remove any configured prices and choose a reasoning effort the new model supports. Every extraction request sets `store: false`; the provider's own policy governs retention. [OpenAI model capabilities](https://developers.openai.com/api/docs/models/gpt-5.4-mini) · [OpenRouter Responses API](https://openrouter.ai/docs/api/reference/responses/overview)
+
+Nebius Token Factory hosted DeepSeek V4.1 Flash for 425 of the meditation review’s 460 papers, until the original model was retired. Its successor, Flash-1017, matched 78 of 90 structured reference answers on the six-paper comparison where the original matched all 90. The team switched to Qwen. The Nebius row shows how to connect to Token Factory. Pilot a new model against your own checked papers. [Nebius model card](https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [Study results and model comparison](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/89181a6a1da5e81b0988c58ef9189d5f15d9ac05/docs/RESULTS.md#why-extraction-moved-from-deepseek-to-qwen)
+
+OpenRouter can route GPT-5.4 mini to OpenAI or Azure. Check the upstream providers and data settings in your OpenRouter account before sending papers. [OpenRouter providers for this model](https://openrouter.ai/openai/gpt-5.4-mini/providers)
 
 In whole-paper mode the extraction endpoint receives the full parsed paper. In Jev mode, Vercel AI Gateway receives parsed text blocks for relevance scoring and the extraction endpoint receives selected evidence. A higher threshold requires a higher score for a passage to qualify. Page and figure pins can preserve material regardless of its score. Jev mode also uses `AI_GATEWAY_API_KEY`; with only an extraction key, set `mode = "whole"` under `[routing]` in `review.toml`. Each request opens with the engine's statement of its scope (the full parsed paper or selected passages, and which figure images are attached), so the model can tell an unreported value from one that may sit in text it was not sent.
 

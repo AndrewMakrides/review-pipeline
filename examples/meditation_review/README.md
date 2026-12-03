@@ -4,7 +4,7 @@ The review our meditation study ran, rewritten as a review folder for this engin
 
 Where the study's rules describe things only its own code did (number conversions, mean differences, comparator slot records, the inclusion check), the wording here is changed so the files say only what this engine does. [DIFFERENCES.md](DIFFERENCES.md) lists every change with its reason. Field rules not listed there are word for word the study's rules, and every Jev description is the one Jev ran with.
 
-Copy the folder and run it like any review. It contains no papers, answers or keys: supply your own PDFs and set `AI_GATEWAY_API_KEY` (or change the provider in `review.toml`).
+Copy the folder and supply your own PDFs. The example uses the same Vercel key (`AI_GATEWAY_API_KEY`) for Jev and Qwen extraction. To send extraction to a different host, edit `[provider]` in your copy of `review.toml`, including its key variable and prices. Jev still uses the Vercel key in `mode = "jev"`. [Extraction host examples](../../README.md#choose-an-extraction-host)
 
 ```sh
 cp -R examples/meditation_review my_meditation_review
