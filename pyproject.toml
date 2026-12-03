@@ -30,7 +30,7 @@ review = "review_pipeline.cli:main"
 where = ["src"]
 
 [tool.setuptools.data-files]
-"share/review-pipeline" = ["README.md", "LICENSE"]
+"share/review-pipeline" = ["README.md", "AGENTS.md", "LICENSE"]
 "share/review-pipeline/docs" = ["docs/GOLDEN_SET.md"]
 "share/review-pipeline/examples/blank" = ["examples/blank/*.toml", "examples/blank/*.md"]
 "share/review-pipeline/examples/blank/sections" = ["examples/blank/sections/*.toml"]

@@ -4,6 +4,8 @@ Bring a folder of research PDFs and define the fields you want in Excel. The pip
 
 ## Start a review
 
+If you are setting this up with a coding assistant, follow the [guided setup](AGENTS.md) from choosing your columns through checking your first workbook.
+
 Clone the repository, install the command in a Python 3.12 virtual environment and copy the two-section starter.
 
 ```sh
