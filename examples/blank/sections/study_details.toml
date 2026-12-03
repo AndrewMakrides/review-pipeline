@@ -1,0 +1,41 @@
+# One section: its workbook heading, rules for the extractor, a relevance note for Jev,
+# and one [[fields]] entry per workbook column. The section's name is this file's name.
+
+title = "Study details"
+
+# Optional: what counts as relevant evidence for this whole section (read by Jev, never
+# by the extractor).
+about = "Methods passages and tables describing where the study took place and how many people took part."
+
+# Optional: rules the extractor follows for every field in this section.
+rules = "Describe this study only, not studies the paper cites."
+
+# Optional: this section's own Jev threshold (0 to 1), overriding review.toml.
+# threshold = 0.50
+
+[[fields]]
+# key: the field's name in answers (lowercase letters, digits and _; unique in the section).
+key = "setting"
+# heading: the workbook column heading.
+heading = "Setting"
+# type: "text", "number" or "yes_no".
+type = "text"
+# about: what this field is about, so Jev can find relevant passages. Editing it makes
+# Jev score this section again; editing the rule does not.
+about = "Where the study took place: country, city and type of site."
+# rule: how the extractor writes the answer.
+rule = "Give the country and the type of site, for example: Kenya, primary schools."
+# when_missing: optional guidance for choosing N/R (not reported) or N/A (not applicable).
+when_missing = "N/R when the paper does not say where the study took place."
+# max_words: optional word limit for a text field.
+max_words = 15
+# example: optional fictional value showing the cell's shape (never a real paper's answer).
+example = "Kenya, primary schools"
+
+[[fields]]
+key = "participants"
+heading = "Participants (N)"
+type = "number"
+about = "Counts of people enrolled, randomised, completing or analysed."
+rule = "The number of participants enrolled, before any withdrawals."
+when_missing = "N/R when no enrolment count is reported."

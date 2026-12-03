@@ -1,0 +1,75 @@
+# Research review pipeline
+
+Bring a folder of research PDFs and define the fields you want in Excel. The pipeline parses each paper locally, sends evidence to the extraction model you choose, and saves the answers and their source references. Your review lives in text files.
+
+## Start a review
+
+Clone the repository, install the command in a Python 3.12 virtual environment and copy the two-section starter.
+
+```sh
+git clone https://github.com/AndrewMakrides/review-pipeline.git
+cd review-pipeline
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+cp -R examples/blank my_review
+```
+
+From an installed wheel, the same starter is under `$VIRTUAL_ENV/share/review-pipeline/examples/blank`. Edit your copy. The separate meditation example shows a larger review. [Blank starter](examples/blank/review.toml) · [Adapted meditation review](examples/meditation_review/DIFFERENCES.md)
+
+| Your choice | Where to edit |
+|---|---|
+| Topic, section order, extraction endpoint and model | `my_review/review.toml` |
+| Rules that apply to every answer | `my_review/shared_rules.md` |
+| Section instructions, workbook headings, field types and answer rules | The corresponding file in `my_review/sections/` |
+| Passages Jev should consider relevant | Each section's relevance note and each field's `about` description |
+
+For an **Enrollment** column, `about` could say “Passages giving pupil counts at enrollment, completion or analysis.” The extraction `rule` could say “Record the number enrolled before withdrawals.” They can point to the same sentence in the paper and serve different purposes. A new field in the section file supplies a new answer in the response schema and a new workbook column.
+
+Preview the starter’s study details section. For your own section, use its filename without `.toml`. This command works before you supply an API key.
+
+```sh
+review show-prompt --review my_review study_details
+```
+
+## Run your PDFs
+
+Set the full Responses endpoint, model, and name of its key environment variable in `review.toml`. Use a provider that accepts the Responses format with a strict JSON schema. Supply the key through that variable or a local `.env` file. The key value belongs outside the review configuration. Every extraction request is sent with `store: false`; the provider's own policy governs what it retains.
+
+In whole-paper mode the extraction endpoint receives the full parsed paper. In Jev mode, Vercel AI Gateway receives parsed text blocks for relevance scoring and the extraction endpoint receives selected evidence. A higher threshold requires a higher score for a passage to qualify. Page and figure pins can preserve material regardless of its score. Jev mode also uses `AI_GATEWAY_API_KEY`; with only an extraction key, set `mode = "whole"` under `[routing]` in `review.toml`. Each request opens with the engine's statement of its scope (the full parsed paper or selected passages, and which figure images are attached), so the model can tell an unreported value from one that may sit in text it was not sent.
+
+```sh
+review run --review my_review --pdfs /path/to/papers
+```
+
+A run or resume locks its batch folder so two processes cannot send work for the same batch at once. The lock supports macOS, Linux and Windows. The shell commands above use macOS or Linux syntax.
+
+### Figures, images and what the models read
+
+Jev receives text only: parsed text blocks, with figure captions and image links as text. The extraction model also receives figure images. Each selected figure whose image was kept is attached as an image next to its caption, up to 20 images and 30 MB per request. Your extraction model must accept image inputs whenever a paper has figures in the selected evidence; in whole-paper mode that is any paper with figures. There is no switch that turns images off. The figure pin decides whether a section's figures are kept in its selected evidence; it does not control whether selected figures are sent as images.
+
+Text, tables and captions come from the PDF's text layer and OCR, not from reading the image. A number shown only inside a chart reaches the extractor only through the attached image. A figure with no kept image (too large, unusable crop, or past the paper's limit of kept figures) is sent as its caption with a note saying why. A figure past the request's image limit is sent as caption and link text only. A passage that runs across pages is sent once, under the page it starts on. Pages the parser could not read are missing from both models' input.
+
+**Run status** and `review report` show, for each paper, a partial parse, missing PDF pages and the parser's warnings, and, for each section, how many figure images were sent, which figures were left out and on which PDF pages, and which had no image. Check those figures and pages in the PDF itself.
+
+The first local parse downloads public parser weights if needed. Before you approve a run or resume, the command shows the expected calls and the maximum number of attempts, including retries. Dollar estimates cover text for one attempt and for all allowed attempts. Image charges are separate. Work without configured or known prices is marked *unpriced*. The command prints the saved batch path under `./review-runs/batches/` and the path to its `results.xlsx`.
+
+## Read and recover a batch
+
+The **Results** sheet groups your columns by section. **Evidence** gives each answer’s cited passages, note and flags. **Run status** explains failed or skipped work. A reported zero or “No” is a value. `N/R` means the information was unreported in the supplied evidence, and `N/A` means the field was inapplicable. For a failed call, use the status sheet to investigate the blank. Read the source for any flagged citation. A reported answer that was only whitespace is left blank and flagged as unreadable; the other fields of that answer are kept.
+
+Every text cell is stored as plain text, so an answer starting with `=` or reading `#N/A` stays text. A shaded cell with a comment was changed to fit the workbook: characters a workbook cannot store become U+FFFD (`�`), text past Excel's 32,767-character cell limit is cut with a marker, and a whole number with more than 15 digits is shown as text. The batch folder keeps every answer exactly as the model sent it.
+
+Use the saved batch path printed by the run in place of `BATCH`.
+
+```sh
+review report BATCH
+review export BATCH
+review resume --review my_review BATCH
+```
+
+Report and export read the saved batch offline. Resume uses that batch's original instructions. To apply edited rules, start a new run on the PDFs. A saved Jev classification can be reused when the evidence definition and source stay the same. [Building a reviewed answer set](docs/GOLDEN_SET.md)
+
+After a credential or quota error, fix the account issue and resume. An interrupted call may already have been charged. To send it again, add `--resend-uncertain` to the resume command and review the new estimate. If the endpoint or model is wrong, start a new run with the corrected settings. A request that exceeds the endpoint's size limit fails for that section and other papers continue. The status sheet also records refusals and exhausted output limits so you can decide whether to start a new run with different settings.
+
+The [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/89181a6a1da5e81b0988c58ef9189d5f15d9ac05) records the system used in the original study. This repository lets each researcher define their own review. [MIT license](LICENSE)

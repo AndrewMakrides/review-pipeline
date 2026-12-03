@@ -1,0 +1,20 @@
+title = "Outcomes"
+about = "Passages and tables naming what was measured after the programme and what was found."
+
+[[fields]]
+key = "follow_up_assessed"
+heading = "Follow-up assessed?"
+type = "yes_no"
+about = "Whether any outcome was measured after the programme ended."
+rule = "Yes when any outcome was measured after the programme ended; No when outcomes were measured only before or during it."
+example = true
+
+[[fields]]
+key = "main_finding"
+heading = "Main finding"
+type = "text"
+about = "Results for the study's primary outcome."
+rule = "One sentence on the primary outcome's result, in words, without statistics."
+when_missing = "N/R when results are not reported in this paper."
+max_words = 30
+example = "Reading scores improved more with tutoring than without at the end of the year."

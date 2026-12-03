@@ -1,0 +1,3 @@
+- Preserve the paper's own terms, group names, units and timepoints.
+- Report what the paper states; do not calculate totals, percentages or differences.
+- When two passages disagree, give the better-supported value and describe the conflict in the note.

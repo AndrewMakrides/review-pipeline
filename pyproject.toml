@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-review-pipeline"
+version = "0.1.0"
+description = "Extract cited answers from research PDFs into a workbook defined by your review."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "docling[rapidocr]==2.140.0",
+    "docling-core==2.103.0",
+    "httpx==0.28.1",
+    "openpyxl==3.1.5",
+    "pillow==12.3.0",
+    "pypdfium2==5.14.0",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+review = "review_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/review-pipeline" = ["README.md", "LICENSE"]
+"share/review-pipeline/docs" = ["docs/GOLDEN_SET.md"]
+"share/review-pipeline/examples/blank" = ["examples/blank/*.toml", "examples/blank/*.md"]
+"share/review-pipeline/examples/blank/sections" = ["examples/blank/sections/*.toml"]
+"share/review-pipeline/examples/meditation_review" = ["examples/meditation_review/*.toml", "examples/meditation_review/*.md"]
+"share/review-pipeline/examples/meditation_review/sections" = ["examples/meditation_review/sections/*.toml"]
+"share/review-pipeline/examples/meditation_review/provenance" = ["examples/meditation_review/provenance/*.json", "examples/meditation_review/provenance/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

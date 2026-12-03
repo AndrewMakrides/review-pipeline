@@ -1,0 +1,52 @@
+# The review: what it is about, which sections run and in what order, and who extracts.
+# Every setting below is checked before any call; a misspelled name is an error, not ignored.
+
+# shared_rules.md holds the rules every section follows. Replace the starter rules with your own:
+# everything in that file is sent to the extraction model before each section's rules, so keep
+# notes to yourself here, not there.
+
+# One sentence on what the review is about. It opens every section's instructions.
+topic = "Describe your review here, for example: tutoring programmes for primary-school pupils."
+
+# The sections, in the order they run and appear in the workbook. Each name is a file
+# sections/<name>.toml. A file in sections/ that is not listed here is an error.
+sections = ["study_details", "outcomes"]
+
+# How many papers are processed at the same time.
+workers = 4
+
+[provider]
+# The full address extraction requests are POSTed to. It must accept the Responses
+# request format with a strict JSON schema.
+endpoint = "https://api.openai.com/v1/responses"
+model = "gpt-5-mini"
+# The NAME of the environment variable that holds the key (set it in the environment or a
+# local .env file). Never put the key itself in this file.
+key_env = "OPENAI_API_KEY"
+# Optional: none, minimal, low, medium, high or xhigh, if the model supports it.
+reasoning_effort = "low"
+# The most output tokens one section's answer may use.
+max_output_tokens = 16000
+# Optional prices in US dollars per million tokens, used for the estimate shown before a
+# run. Give both or neither; without them (and without a provider-reported charge) the
+# run is labelled unpriced.
+# input_per_million = 0.25
+# output_per_million = 2.00
+
+[routing]
+# "jev": Jev (through Vercel AI Gateway, key AI_GATEWAY_API_KEY) scores each passage for
+# each section, and only passages at or above the threshold go to extraction.
+# "whole": every section receives the whole parsed paper; no Jev calls and no gateway key.
+# With only an extraction key, set mode = "whole".
+mode = "jev"
+# A higher threshold requires a higher relevance score for a passage to qualify
+# (0 to 1). A section file can set its own threshold.
+threshold = 0.40
+# Sections that always receive the first page, whatever its score (true for all).
+first_page = ["study_details"]
+# Sections that always receive the paper's figures, whatever their score (true for all).
+figures = []
+# When too little clears the threshold (under minimum_bytes of text), passages at or
+# above this lower bar are used instead.
+fallback_threshold = 0.20
+minimum_bytes = 1500
