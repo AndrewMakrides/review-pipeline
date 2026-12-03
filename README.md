@@ -46,6 +46,17 @@ review run --review my_review --pdfs /path/to/papers
 
 A run or resume locks its batch folder so two processes cannot send work for the same batch at once. The lock supports macOS, Linux and Windows. The shell commands above use macOS or Linux syntax.
 
+### Jev scoring limits for large papers
+
+**Pilot one of your densest papers first.** Jev scores all parsed passages together in one request per paper and review section. A short PDF with large tables can produce more text than a long article. Five PDFs exceeded the scoring limit in the original meditation review. PDF size on disk and page count are poor predictors. [Original review limitations](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/89181a6a1da5e81b0988c58ef9189d5f15d9ac05/docs/LIMITATIONS.md#papers-that-never-reached-extraction)
+
+The pipeline checks the request locally and automatically tries long-context mode when needed. In that mode, the full request and the shared text plus the largest question must each fit within **262,000 bytes**, including framing. [Size calculation](src/review_pipeline/route.py)
+
+- **Message contains `too long for one Jev request`.** Before approval, the plan names the affected paper and section and excludes both its scoring and extraction calls. Other work can proceed. Resume skips these failed sections. Changing a threshold cannot shrink the scoring request because thresholds apply afterward. Copy your review folder, set `mode = "whole"` under `[routing]` in the copy's `review.toml`, and start a new batch with only the affected PDFs. Check that your extractor can accept the full parsed paper and attached figures, then review the estimate. If it also exceeds the extractor's limits, choose a compatible endpoint with more capacity or review the paper manually.
+- **The status says `no passages were selected`, or a passage you expected is missing.** Check that the parser recovered the passage. If Jev scored the paper but the passage was left out, stay in Jev mode and lower the section threshold or pin the relevant first page or figures. Start a new batch. With the same parsed paper, evidence descriptions and cache, changing selection settings reuses Jev's scores.
+
+Each new batch writes its own `results.xlsx`. When combining results, carry over the recovered cells for the affected papers. A whole-paper rerun extracts every section in the copied review, including any already completed, so check for repeat charges.
+
 ### Figures, images and what the models read
 
 Jev receives text only: parsed text blocks, with figure captions and image links as text. The extraction model also receives figure images. Each selected figure whose image was kept is attached as an image next to its caption, up to 20 images and 30 MB per request. Your extraction model must accept image inputs whenever a paper has figures in the selected evidence; in whole-paper mode that is any paper with figures. There is no switch that turns images off. The figure pin decides whether a section's figures are kept in its selected evidence; it does not control whether selected figures are sent as images.

@@ -35,9 +35,12 @@ max_output_tokens = 16000
 
 [routing]
 # "jev": Jev (through Vercel AI Gateway, key AI_GATEWAY_API_KEY) scores each passage for
-# each section, and only passages at or above the threshold go to extraction.
+# each section. The threshold, pins and fallback then select passages for extraction.
 # "whole": every section receives the whole parsed paper; no Jev calls and no gateway key.
 # With only an extraction key, set mode = "whole".
+# If a paper is too long for Jev, copy the review folder and use whole mode there
+# for that paper. Check the extractor's capacity first. See the README section
+# "Jev scoring limits for large papers".
 mode = "jev"
 # A higher threshold requires a higher relevance score for a passage to qualify
 # (0 to 1). A section file can set its own threshold.

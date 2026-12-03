@@ -73,11 +73,13 @@ python -c "from review_pipeline.config import load_review, section_by_key; from 
 
 ## 6. Run one paper and check the result
 
-Put one representative PDF directly in a pilot folder. Replace the example path below with that folder. The first local parse may download public parser weights. The command then shows which services will receive evidence, how many calls and retries are possible, and the estimated text cost. Image charges are separate.
+Put one representative PDF directly in a pilot folder. If the collection includes dense tables or long appendices, choose one of those papers to test whether Jev can score it. Replace the example path below with that folder. The first local parse may download public parser weights. The command then shows which services will receive evidence, how many calls and retries are possible, and the estimated text cost. Image charges are separate.
 
 ```sh
 review run --review my_review --pdfs "/path/to/pilot"
 ```
+
+If the plan flags a paper as too long for Jev, show the researcher which sections cannot run. Use the [large-paper instructions](README.md#jev-scoring-limits-for-large-papers) to plan a separate whole-paper batch and check the extractor's capacity and cost.
 
 In the researcher's terminal, answer `y` at `Send these calls? [y/N]` to approve, or press **Enter** to decline. **If the assistant is running the command**, leave off `--yes` and let the first prompt decline. Show the researcher the plan. Only after they approve it, run `review resume --review my_review "BATCH" --yes` on that **same batch**, replacing `BATCH` with the path printed beside `Batch:`. For a setup-only request, hand over the review folder and verified previews.
 
