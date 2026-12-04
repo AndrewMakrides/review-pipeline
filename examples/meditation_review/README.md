@@ -1,6 +1,6 @@
 # Meditation review example
 
-The review our meditation study ran, rewritten as a review folder for this engine: 15 sections and 70 extracted fields. It is a worked example, not a record of the study. The prompts that produced the study's results are in the [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/public-release-2026-12-03). This example was built from its commit 89181a6, which has the same prompts.
+The review our meditation study ran, rewritten as a review folder for this engine: 15 sections and 70 extracted fields. It is a worked example, not a record of the study. The prompts that produced the study's results are in the [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/public-release-2026-12-03), commit 3938373, from which this example was built.
 
 Where the study's rules describe things only its own code did (number conversions, mean differences, comparator slot records, the inclusion check), the wording here is changed so the files say only what this engine does. [DIFFERENCES.md](DIFFERENCES.md) lists every change with its reason. Field rules not listed there are word for word the study's rules, and every Jev description is the one Jev ran with.
 
