@@ -54,7 +54,7 @@ You can use a provider directly, a gateway, or your own compatible endpoint. In 
 
 The endpoint must accept the Responses API with strict JSON schemas and image inputs when figures are attached. Use your host's full HTTPS Responses URL, its exact model ID, and the name of the environment variable holding **that host's key**. Set the key value in your shell or local `.env`. On switching hosts, update or remove any configured prices and choose a reasoning effort the new model supports. Every extraction request sets `store: false`; the provider's own policy governs retention. [OpenAI model capabilities](https://developers.openai.com/api/docs/models/gpt-5.4-mini) · [OpenRouter Responses API](https://openrouter.ai/docs/api/reference/responses/overview)
 
-Nebius Token Factory hosted DeepSeek V4.1 Flash for 425 of the meditation review’s 460 papers, until the original model was retired. Its successor, Flash-1017, matched 78 of 90 structured reference answers on the six-paper comparison where the original matched all 90. The team switched to Qwen. The Nebius row shows how to connect to Token Factory. Pilot a new model against your own checked papers. [Nebius model card](https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [Study results and model comparison](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03/docs/RESULTS.md#why-extraction-moved-from-deepseek-to-qwen)
+Nebius Token Factory hosted DeepSeek V4.1 Flash for 425 of the meditation review’s 460 papers, until the original model was retired. Its successor, Flash-1017, matched 78 of 90 structured reference answers on the six-paper comparison where the original matched all 90. The team switched to Qwen. The Nebius row shows how to connect to Token Factory. Pilot a new model against your own checked papers. [Nebius model card](https://nebius.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [Study results and model comparison](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03b/docs/RESULTS.md#why-extraction-moved-from-deepseek-to-qwen)
 
 OpenRouter can route GPT-5.4 mini to OpenAI or Azure. Check the upstream providers and data settings in your OpenRouter account before sending papers. [OpenRouter providers for this model](https://openrouter.ai/openai/gpt-5.4-mini/providers)
 
@@ -68,7 +68,7 @@ A run or resume locks its batch folder so two processes cannot send work for the
 
 ### Jev scoring limits for large papers
 
-**Pilot one of your densest papers first.** Jev scores all parsed passages together in one request per paper and review section. A short PDF with large tables can produce more text than a long article. Five PDFs exceeded the scoring limit in the original meditation review. PDF size on disk and page count are poor predictors. [Original review limitations](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03/docs/LIMITATIONS.md#papers-that-never-reached-extraction)
+**Pilot one of your densest papers first.** Jev scores all parsed passages together in one request per paper and review section. A short PDF with large tables can produce more text than a long article. Five PDFs exceeded the scoring limit in the original meditation review. PDF size on disk and page count are poor predictors. [Original review limitations](https://github.com/AndrewMakrides/SR-AI-Pipeline/blob/public-release-2026-12-03b/docs/LIMITATIONS.md#papers-that-never-reached-extraction)
 
 The pipeline checks the request locally and automatically tries long-context mode when needed. In that mode, the full request and the shared text plus the largest question must each fit within **262,000 bytes**, including framing. [Size calculation](src/review_pipeline/route.py)
 
@@ -107,4 +107,4 @@ After a credential or quota error, fix the account issue and resume. An interrup
 
 The engine does not check arithmetic or agreement between fields, and it does not decide whether a paper meets your inclusion criteria. The original study did both with code written for its own fields.
 
-The [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/public-release-2026-12-03) records the system used in the original study. This repository lets each researcher define their own review. [MIT license](LICENSE)
+The [published meditation pipeline](https://github.com/AndrewMakrides/SR-AI-Pipeline/tree/public-release-2026-12-03b) records the system used in the original study. This repository lets each researcher define their own review. [MIT license](LICENSE)
