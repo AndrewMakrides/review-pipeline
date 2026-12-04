@@ -1,4 +1,4 @@
-"""The meditation example against the pinned copy of the published release (commit 89181a6).
+"""The meditation example against the pinned copy of the published release (commit 3938373).
 
 Every field rule the example did not change is the release's rule word for word; every change and
 omission is listed in DIFFERENCES.md, and applying the listed changes to the release text gives the
@@ -16,9 +16,9 @@ from review_pipeline import prompts, route
 from review_pipeline.config import load_review
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "meditation_review"
-BASELINE_PATH = EXAMPLE / "provenance" / "baseline_89181a6.json"
-BASELINE_SHA256 = "c0ba6c2d0c19dc2631e7dea2799dadd7d3f37ff66ca87316f709a2d75a62b10a"
-RELEASE = "89181a6a1da5e81b0988c58ef9189d5f15d9ac05"
+BASELINE_PATH = EXAMPLE / "provenance" / "baseline_3938373.json"
+BASELINE_SHA256 = "e7089bc9bda661f75621e475ed164a77b09d840851797ab9c016fc9c1d239c50"
+RELEASE = "393837312092afa2137a628fd6baffc2d244c21d"
 TYPES = {"Count": "number", "Year": "number", "Presence": "yes_no"}
 
 
